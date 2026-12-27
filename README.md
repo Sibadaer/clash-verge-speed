@@ -34,9 +34,7 @@ Windows 安装包见本仓库 [Releases](https://github.com/Sibadaer/clash-verge
 
 ## Preview
 
-| Dark                             | Light                             |
-| -------------------------------- | --------------------------------- |
-| ![预览](./docs/preview_dark.png) | ![预览](./docs/preview_light.png) |
+![节点测速与测速排序预览](./docs/preview.png)
 
 ## Install
 
