@@ -2,6 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 import delayManager from '@/services/delay'
 import { compareByDelay } from '@/utils/delay'
+import type { SpeedLike } from '@/utils/speed'
 
 import { filterSort } from './use-filter-sort'
 import type { ResolvedMemberOccurrence } from './use-render-list'
@@ -55,6 +56,40 @@ test('matches the previous comparator for cached, fallback and sentinel delays',
       expect(list).toEqual(before)
     }
   }
+})
+
+test('sorts by measured speed with failed and untested nodes last', () => {
+  const alpha = node(0, 10, 'alpha')
+  const bravo = node(1, 10, 'bravo')
+  const charlie = node(2, 10, 'charlie')
+  const delta = node(3, 10, 'delta')
+  const speeds = new Map<string, SpeedLike>([
+    ['alpha', { status: 'ok', bytes: 1024, speedBps: 10 * 1024 * 1024 }],
+    ['bravo', { status: 'failed', bytes: 0, speedBps: 0 }],
+    ['charlie', { status: 'ok', bytes: 1024, speedBps: 25 * 1024 * 1024 }],
+  ])
+  const list = [delta, alpha, bravo, charlie]
+  const result = filterSort(
+    list,
+    'speed-group',
+    '',
+    3,
+    undefined,
+    undefined,
+    (name) => speeds.get(name),
+  )
+  expect(result.map((item) => item.member.ref.name)).toEqual([
+    'charlie',
+    'alpha',
+    'bravo',
+    'delta',
+  ])
+  expect(list.map((item) => item.member.ref.name)).toEqual([
+    'delta',
+    'alpha',
+    'bravo',
+    'charlie',
+  ])
 })
 
 test('reads each occurrence once and observes cache updates and expiry on the next call', () => {

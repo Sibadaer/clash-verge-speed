@@ -34,10 +34,23 @@
       "sortDefault": "مرتب‌سازی بر اساس پیش‌فرض",
       "sortDelay": "مرتب‌سازی بر اساس تأخیر",
       "sortName": "مرتب‌سازی بر اساس نام",
+      "sortSpeed": "مرتب‌سازی بر اساس سرعت",
       "delayCheckUrl": "آدرس بررسی تأخیر",
       "showBasic": "پراکسی پایه",
       "showDetail": "جزئیات پراکسی",
       "filter": "فیلتر"
+    },
+    "speedTest": {
+      "group": "تست سرعت گروه",
+      "all": "تست سرعت همه",
+      "running": "تست سرعت {{completed}}/{{total}}",
+      "cancel": "لغو",
+      "testing": "در حال تست سرعت...",
+      "failed": "ناموفق",
+      "noNodes": "هیچ گره‌ای برای تست سرعت موجود نیست",
+      "alreadyRunning": "تست سرعت دیگری در حال اجراست",
+      "cancelled": "تست سرعت لغو شد",
+      "failedDetail": "تست سرعت ناموفق بود: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "آدرس بررسی تأخیر"

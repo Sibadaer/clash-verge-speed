@@ -17,6 +17,7 @@ import {
   type ProxyChainItem,
 } from '@/components/proxy/proxy-chain-model'
 import { ProxyGroups } from '@/components/proxy/proxy-groups'
+import { SpeedTestPagePanel } from '@/components/proxy/speed-test-controls'
 import { CLASH_MODES } from '@/hooks/clash-mode'
 import { useClashModeController } from '@/hooks/use-clash-mode-controller'
 import {
@@ -155,6 +156,8 @@ const ProxyPage = () => {
               </Button>
             ))}
           </ButtonGroup>
+
+          <SpeedTestPagePanel />
 
           <Button
             size="small"

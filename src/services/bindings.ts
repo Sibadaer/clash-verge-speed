@@ -184,6 +184,11 @@ export const commands = {
     }),
   checkMediaUnlockItem: (name: string) =>
     __TAURI_INVOKE<UnlockItem_Serialize>('check_media_unlock_item', { name }),
+  runSpeedTest: (
+    request: SpeedTestRequest,
+    onEvent: Channel<SpeedTestProgress_Deserialize>,
+  ) => __TAURI_INVOKE<null>('run_speed_test', { request, onEvent }),
+  cancelSpeedTest: () => __TAURI_INVOKE<void>('cancel_speed_test'),
 }
 
 /* Types */
@@ -1073,6 +1078,60 @@ export type SidecarFailureSnapshot_Serialize = {
   revision: number
   detail: string | null
 }
+
+export type SpeedTestPhase = 'started' | 'result' | 'finished'
+
+export type SpeedTestProgress =
+  | SpeedTestProgress_Serialize
+  | SpeedTestProgress_Deserialize
+
+export type SpeedTestProgress_Deserialize = {
+  phase: SpeedTestPhase
+  total: number
+  completed: number
+  result?: SpeedTestResult_Deserialize | null
+  cancelled: boolean
+  error?: string | null
+}
+
+export type SpeedTestProgress_Serialize = {
+  phase: SpeedTestPhase
+  total: number
+  completed: number
+  result: SpeedTestResult_Serialize | null
+  cancelled: boolean
+  error: string | null
+}
+
+export type SpeedTestRequest = {
+  proxyNames: string[]
+}
+
+export type SpeedTestResult =
+  | SpeedTestResult_Serialize
+  | SpeedTestResult_Deserialize
+
+export type SpeedTestResult_Deserialize = {
+  name: string
+  status: SpeedTestStatus
+  bytes: number
+  speedBps: number | null
+  durationMs: number
+  firstByteMs?: number | null
+  error?: string | null
+}
+
+export type SpeedTestResult_Serialize = {
+  name: string
+  status: SpeedTestStatus
+  bytes: number
+  speedBps: number | null
+  durationMs: number
+  firstByteMs: number | null
+  error: string | null
+}
+
+export type SpeedTestStatus = 'ok' | 'partial' | 'failed'
 
 export type SystemInfo = {
   system_name: string

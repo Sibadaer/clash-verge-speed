@@ -34,10 +34,23 @@
       "sortDefault": "Ordenación predeterminada",
       "sortDelay": "Ordenar por latencia",
       "sortName": "Ordenar por nombre",
+      "sortSpeed": "Ordenar por velocidad",
       "delayCheckUrl": "URL de prueba de latencia",
       "showBasic": "Ocultar detalles del nodo",
       "showDetail": "Mostrar detalles del nodo",
       "filter": "Filtrar nodos"
+    },
+    "speedTest": {
+      "group": "Probar velocidad del grupo",
+      "all": "Probar todos",
+      "running": "Probando velocidad {{completed}}/{{total}}",
+      "cancel": "Cancelar",
+      "testing": "Probando velocidad...",
+      "failed": "Error",
+      "noNodes": "No hay nodos disponibles para probar la velocidad",
+      "alreadyRunning": "Ya hay una prueba de velocidad en curso",
+      "cancelled": "Prueba de velocidad cancelada",
+      "failedDetail": "Error en la prueba de velocidad: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "URL de prueba de latencia"

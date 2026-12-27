@@ -21,6 +21,17 @@ A Clash Meta GUI based on <a href="https://github.com/tauri-apps/tauri">Tauri</a
   <a href="./README.md">简体中文</a>
 </p>
 
+## 关于本项目（Clash Verge Speed）
+
+本项目基于 [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) v2.6.0 修改（2026-12-27），在原项目基础上新增：
+
+- **节点测速**：支持对单个代理组或全部节点进行多线程并发带宽测速（最多 16 个节点并发，使用独立临时内核实例，不影响当前使用的代理/TUN）；实时显示进度与每个节点的速率，支持随时取消。
+- **测速排序**：代理组排序新增「按测速排序」，按节点实测速率从高到低排列，未测速/测速失败节点排在最后；节点列表直接显示速率或失败标记。
+
+This fork is based on [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) v2.6.0 and adds multi-threaded node bandwidth speed testing and sort-by-speed.
+
+Windows 安装包见本仓库 [Releases](https://github.com/Sibadaer/clash-verge-speed/releases)。
+
 ## Preview
 
 | Dark                             | Light                             |

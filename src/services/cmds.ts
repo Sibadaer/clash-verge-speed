@@ -10,6 +10,7 @@ import type {
   JsonValue,
   ListenerProbe,
   ProxyPortSettings,
+  SpeedTestProgress_Deserialize as SpeedTestProgress,
   UnlockItem,
   ProxyViewV1_Serialize as ProxyViewV1,
   ProfileSelection,
@@ -502,4 +503,17 @@ export async function checkMediaUnlock(onComplete: Channel<UnlockItem>) {
 
 export async function checkMediaUnlockItem(name: string) {
   return commands.checkMediaUnlockItem(name)
+}
+
+export async function runSpeedTest(
+  proxyNames: string[],
+  onEvent: (progress: SpeedTestProgress) => void,
+) {
+  const channel = new Channel<SpeedTestProgress>()
+  channel.onmessage = onEvent
+  return commands.runSpeedTest({ proxyNames }, channel)
+}
+
+export async function cancelSpeedTest() {
+  return commands.cancelSpeedTest()
 }

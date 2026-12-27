@@ -21,6 +21,8 @@ import {
   type ResolvedProxyMember,
 } from '@/types/proxy-view'
 
+import { ProxySpeedBadge } from './proxy-speed-badge'
+
 interface Props {
   group: ProxyGroupView
   member: ResolvedProxyMember
@@ -128,6 +130,7 @@ export const ProxyItem = (props: Props) => {
               {!unresolved && showType && details?.smux && (
                 <TypeBox>SMUX</TypeBox>
               )}
+              {member.kind === 'node' && <ProxySpeedBadge name={name} />}
             </>
           }
         />

@@ -10,6 +10,7 @@ import {
   WifiTetheringOffRounded,
   SortByAlphaRounded,
   SortRounded,
+  SpeedRounded,
 } from '@mui/icons-material'
 import { Box, IconButton, TextField, type SxProps } from '@mui/material'
 import { useEffect, useState } from 'react'
@@ -22,6 +23,7 @@ import { showNotice } from '@/services/notice-service'
 import { debugLog } from '@/utils/debug'
 import { isValidUrl } from '@/utils/network'
 
+import { SpeedTestButton } from './speed-test-controls'
 import type { ProxySortType } from './use-filter-sort'
 import type { HeadState } from './use-head-state'
 
@@ -107,6 +109,8 @@ export const ProxyHead = ({
         <NetworkCheckRounded />
       </IconButton>
 
+      <SpeedTestButton groupName={groupName} />
+
       <IconButton
         size="small"
         color="inherit"
@@ -115,17 +119,19 @@ export const ProxyHead = ({
             t('proxies.page.tooltips.sortDefault'),
             t('proxies.page.tooltips.sortDelay'),
             t('proxies.page.tooltips.sortName'),
+            t('proxies.page.tooltips.sortSpeed'),
           ][sortType]
         }
         onClick={() =>
           onHeadState(groupName, {
-            sortType: ((sortType + 1) % 3) as ProxySortType,
+            sortType: ((sortType + 1) % 4) as ProxySortType,
           })
         }
       >
-        {sortType !== 1 && sortType !== 2 && <SortRounded />}
+        {sortType !== 1 && sortType !== 2 && sortType !== 3 && <SortRounded />}
         {sortType === 1 && <AccessTimeRounded />}
         {sortType === 2 && <SortByAlphaRounded />}
+        {sortType === 3 && <SpeedRounded />}
       </IconButton>
 
       <IconButton

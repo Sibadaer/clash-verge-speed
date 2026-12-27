@@ -2,10 +2,11 @@ import delayManager from '@/services/delay'
 import { memberDetails } from '@/types/proxy-view'
 import { compareByDelay, DEFAULT_DELAY_TIMEOUT } from '@/utils/delay'
 import { compileStringMatcher } from '@/utils/search-matcher'
+import { compareSpeed, type SpeedLike } from '@/utils/speed'
 
 import type { ResolvedMemberOccurrence } from './use-render-list'
 
-export type ProxySortType = 0 | 1 | 2
+export type ProxySortType = 0 | 1 | 2 | 3
 
 export type ProxySearchState = {
   matchCase?: boolean
@@ -20,9 +21,10 @@ export function filterSort(
   sortType: ProxySortType,
   latencyTimeout?: number,
   searchState?: ProxySearchState,
+  speedOf?: (name: string) => SpeedLike | undefined,
 ) {
   const fp = filterProxies(proxies, groupName, filterText, searchState)
-  const sp = sortProxies(fp, groupName, sortType, latencyTimeout)
+  const sp = sortProxies(fp, groupName, sortType, latencyTimeout, speedOf)
   return sp
 }
 
@@ -90,9 +92,20 @@ function sortProxies(
   groupName: string,
   sortType: ProxySortType,
   latencyTimeout?: number,
+  speedOf?: (name: string) => SpeedLike | undefined,
 ) {
   if (!proxies) return []
   if (sortType === 0) return proxies
+
+  if (sortType === 3 && proxies.length > 1) {
+    return proxies.slice().sort((a, b) => {
+      const bySpeed = compareSpeed(
+        speedOf?.(a.member.ref.name),
+        speedOf?.(b.member.ref.name),
+      )
+      return bySpeed || a.member.ref.name.localeCompare(b.member.ref.name)
+    })
+  }
 
   const effectiveTimeout =
     typeof latencyTimeout === 'number' && latencyTimeout > 0

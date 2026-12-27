@@ -34,10 +34,23 @@
       "sortDefault": "デフォルトでソート",
       "sortDelay": "遅延でソート",
       "sortName": "名前でソート",
+      "sortSpeed": "速度でソート",
       "delayCheckUrl": "遅延テストURL",
       "showBasic": "ノードの詳細を隠す",
       "showDetail": "ノードの詳細を表示する",
       "filter": "ノードをフィルタリング"
+    },
+    "speedTest": {
+      "group": "グループを速度テスト",
+      "all": "すべて速度テスト",
+      "running": "速度テスト中 {{completed}}/{{total}}",
+      "cancel": "キャンセル",
+      "testing": "速度テスト中...",
+      "failed": "失敗",
+      "noNodes": "速度テスト可能なノードがありません",
+      "alreadyRunning": "速度テストはすでに実行中です",
+      "cancelled": "速度テストをキャンセルしました",
+      "failedDetail": "速度テストに失敗しました: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "遅延テストURL"

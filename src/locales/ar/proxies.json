@@ -34,10 +34,23 @@
       "sortDefault": "الترتيب الافتراضي",
       "sortDelay": "الترتيب حسب التأخير",
       "sortName": "الترتيب حسب الاسم",
+      "sortSpeed": "الترتيب حسب السرعة",
       "delayCheckUrl": "رابط فحص التأخير",
       "showBasic": "إعدادات الوكيل الأساسية",
       "showDetail": "تفاصيل الوكيل",
       "filter": "تصفية"
+    },
+    "speedTest": {
+      "group": "اختبار سرعة المجموعة",
+      "all": "اختبار سرعة الكل",
+      "running": "جارٍ اختبار السرعة {{completed}}/{{total}}",
+      "cancel": "إلغاء",
+      "testing": "جارٍ اختبار السرعة...",
+      "failed": "فشل",
+      "noNodes": "لا توجد عقد متاحة لاختبار السرعة",
+      "alreadyRunning": "يوجد اختبار سرعة قيد التشغيل بالفعل",
+      "cancelled": "تم إلغاء اختبار السرعة",
+      "failedDetail": "فشل اختبار السرعة: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "رابط فحص التأخير"

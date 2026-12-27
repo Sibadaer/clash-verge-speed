@@ -34,10 +34,23 @@
       "sortDefault": "기본 정렬",
       "sortDelay": "지연으로 정렬",
       "sortName": "이름으로 정렬",
+      "sortSpeed": "속도순 정렬",
       "delayCheckUrl": "지연 확인 URL",
       "showBasic": "프록시 기본",
       "showDetail": "프록시 상세",
       "filter": "필터"
+    },
+    "speedTest": {
+      "group": "그룹 속도 테스트",
+      "all": "전체 속도 테스트",
+      "running": "속도 테스트 중 {{completed}}/{{total}}",
+      "cancel": "취소",
+      "testing": "속도 테스트 중...",
+      "failed": "실패",
+      "noNodes": "속도 테스트할 노드가 없습니다",
+      "alreadyRunning": "이미 속도 테스트가 진행 중입니다",
+      "cancelled": "속도 테스트가 취소되었습니다",
+      "failedDetail": "속도 테스트 실패: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "지연 확인 URL"

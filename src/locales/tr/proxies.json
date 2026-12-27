@@ -34,10 +34,23 @@
       "sortDefault": "Varsayılana göre sırala",
       "sortDelay": "Gecikmeye göre sırala",
       "sortName": "İsme göre sırala",
+      "sortSpeed": "Hıza göre sırala",
       "delayCheckUrl": "Gecikme kontrol URL'si",
       "showBasic": "Temel Vekil",
       "showDetail": "Vekil detayı",
       "filter": "Filtre"
+    },
+    "speedTest": {
+      "group": "Grup hız testi",
+      "all": "Tümünü test et",
+      "running": "Hız testi {{completed}}/{{total}}",
+      "cancel": "İptal",
+      "testing": "Hız testi yapılıyor...",
+      "failed": "Başarısız",
+      "noNodes": "Hız testi için kullanılabilir düğüm yok",
+      "alreadyRunning": "Zaten bir hız testi çalışıyor",
+      "cancelled": "Hız testi iptal edildi",
+      "failedDetail": "Hız testi başarısız: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "Gecikme kontrol URL'si"

@@ -34,10 +34,23 @@
       "sortDefault": "預設排序",
       "sortDelay": "按延遲排序",
       "sortName": "按名稱排序",
+      "sortSpeed": "按測速排序",
       "delayCheckUrl": "延遲測試網址",
       "showBasic": "隱藏節點細節",
       "showDetail": "展示節點細節",
       "filter": "篩選節點"
+    },
+    "speedTest": {
+      "group": "測速本組節點",
+      "all": "全部節點測速",
+      "running": "測速中 {{completed}}/{{total}}",
+      "cancel": "取消測速",
+      "testing": "測速中...",
+      "failed": "失敗",
+      "noNodes": "沒有可測速的節點",
+      "alreadyRunning": "已有測速任務正在進行",
+      "cancelled": "已取消測速",
+      "failedDetail": "測速失敗：{{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "延遲測試網址"

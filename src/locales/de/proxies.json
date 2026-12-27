@@ -34,10 +34,23 @@
       "sortDefault": "Standard Sortierung",
       "sortDelay": "Nach Latenz sortieren",
       "sortName": "Nach Name sortieren",
+      "sortSpeed": "Nach Geschwindigkeit sortieren",
       "delayCheckUrl": "Latenztest-URL",
       "showBasic": "Knotendetails ausblenden",
       "showDetail": "Knotendetails anzeigen",
       "filter": "Knoten filtern"
+    },
+    "speedTest": {
+      "group": "Geschwindigkeit der Gruppe testen",
+      "all": "Alle testen",
+      "running": "Geschwindigkeitstest {{completed}}/{{total}}",
+      "cancel": "Abbrechen",
+      "testing": "Geschwindigkeitstest läuft...",
+      "failed": "Fehlgeschlagen",
+      "noNodes": "Keine Knoten für den Geschwindigkeitstest verfügbar",
+      "alreadyRunning": "Ein Geschwindigkeitstest läuft bereits",
+      "cancelled": "Geschwindigkeitstest abgebrochen",
+      "failedDetail": "Geschwindigkeitstest fehlgeschlagen: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "Latenztest-URL"

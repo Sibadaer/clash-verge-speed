@@ -34,10 +34,23 @@
       "sortDefault": "Sắp xếp mặc định",
       "sortDelay": "Sắp xếp theo độ trễ",
       "sortName": "Sắp xếp theo tên",
+      "sortSpeed": "Sắp xếp theo tốc độ",
       "delayCheckUrl": "URL kiểm tra độ trễ",
       "showBasic": "Proxy cơ bản",
       "showDetail": "Chi tiết proxy",
       "filter": "Lọc"
+    },
+    "speedTest": {
+      "group": "Kiểm tra tốc độ nhóm",
+      "all": "Kiểm tra tất cả",
+      "running": "Đang kiểm tra tốc độ {{completed}}/{{total}}",
+      "cancel": "Hủy",
+      "testing": "Đang kiểm tra tốc độ...",
+      "failed": "Thất bại",
+      "noNodes": "Không có nút nào để kiểm tra tốc độ",
+      "alreadyRunning": "Đang có một bài kiểm tra tốc độ khác",
+      "cancelled": "Đã hủy kiểm tra tốc độ",
+      "failedDetail": "Kiểm tra tốc độ thất bại: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "URL kiểm tra độ trễ"

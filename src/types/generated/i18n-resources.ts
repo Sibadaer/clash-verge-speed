@@ -630,6 +630,18 @@ export interface TranslationResources {
           select: string
           title: string
         }
+        speedTest: {
+          all: string
+          alreadyRunning: string
+          cancel: string
+          cancelled: string
+          failed: string
+          failedDetail: string
+          group: string
+          noNodes: string
+          running: string
+          testing: string
+        }
         title: {
           chainMode: string
           default: string
@@ -644,6 +656,7 @@ export interface TranslationResources {
           sortDefault: string
           sortDelay: string
           sortName: string
+          sortSpeed: string
         }
       }
     }

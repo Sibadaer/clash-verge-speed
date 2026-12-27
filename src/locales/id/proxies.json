@@ -34,10 +34,23 @@
       "sortDefault": "Urutkan secara default",
       "sortDelay": "Urutkan berdasarkan keterlambatan",
       "sortName": "Urutkan berdasarkan nama",
+      "sortSpeed": "Urutkan berdasarkan kecepatan",
       "delayCheckUrl": "URL Periksa Keterlambatan",
       "showBasic": "Dasar Proksi",
       "showDetail": "Detail Proksi",
       "filter": "Filter"
+    },
+    "speedTest": {
+      "group": "Uji kecepatan grup",
+      "all": "Uji semua",
+      "running": "Menguji kecepatan {{completed}}/{{total}}",
+      "cancel": "Batal",
+      "testing": "Menguji kecepatan...",
+      "failed": "Gagal",
+      "noNodes": "Tidak ada node yang tersedia untuk uji kecepatan",
+      "alreadyRunning": "Uji kecepatan sedang berjalan",
+      "cancelled": "Uji kecepatan dibatalkan",
+      "failedDetail": "Uji kecepatan gagal: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "URL Periksa Keterlambatan"

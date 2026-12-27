@@ -569,9 +569,10 @@ const PersistentProxySelect = ({
         disabled: !isInteractableMember(member),
       }
     })
-    return sortType === 2
-      ? unsorted.sort((a, b) => a.name.localeCompare(b.name))
-      : sortProxyOptions(unsorted, sortType, delays.of, latencyTimeout)
+    if (sortType === 2 || sortType === 3) {
+      return unsorted.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    return sortProxyOptions(unsorted, sortType, delays.of, latencyTimeout)
   }, [delays, group.members, latencyTimeout, sortType, view])
 
   const handleChange = useCallback(

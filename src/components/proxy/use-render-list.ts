@@ -1,10 +1,15 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 
 import { useRuntimeConfig } from '@/hooks/use-clash'
 import { useGroupsDelays } from '@/hooks/use-group-delays'
+import {
+  useSpeedTestRunning,
+  useSpeedTestVersion,
+} from '@/hooks/use-speed-test'
 import { useVerge } from '@/hooks/use-verge'
 import { useAppRefreshers, useProxiesData } from '@/providers/app-data-context'
 import { type DelaySnapshot } from '@/services/delay'
+import speedTestManager, { collectGroupNodeNames } from '@/services/speedtest'
 import {
   findCurrentGroupMember,
   resolveMember,
@@ -67,6 +72,7 @@ type GroupCache = {
   delays: DelaySnapshot | undefined
   occurrences: ResolvedMemberOccurrence[] | undefined
   projected: ResolvedMemberOccurrence[] | undefined
+  speedVersion: number
   items: IRenderItem[]
 }
 
@@ -130,6 +136,8 @@ export const useRenderList = (
   const { width } = useWindowWidth()
   const [headStates, setHeadState] = useHeadStateNew()
   const latencyTimeout = verge?.default_latency_timeout
+  const speedVersion = useSpeedTestVersion()
+  const speedRunning = useSpeedTestRunning()
   const { data: runtimeConfig } = useRuntimeConfig(!!isChainMode)
   const runtimeProxies = (
     runtimeConfig as RuntimeConfigWithProxySequence | null
@@ -183,6 +191,20 @@ export const useRenderList = (
     const current = findCurrentGroupMember(proxyView, global)?.member
     return current?.kind === 'group' ? [global, current.group] : [global]
   }, [mode, proxyView])
+
+  // Switch groups that were just speed tested to fastest-first ordering.
+  const wasSpeedRunningRef = useRef(false)
+  useEffect(() => {
+    const wasRunning = wasSpeedRunningRef.current
+    wasSpeedRunningRef.current = speedRunning
+    if (!wasRunning || speedRunning || isChainMode || !proxyView) return
+    for (const group of renderGroups) {
+      const tested = collectGroupNodeNames(proxyView, group.name).some((name) =>
+        speedTestManager.wasTestedInLastRun(name),
+      )
+      if (tested) setHeadState(group.name, { sortType: 3 })
+    }
+  }, [isChainMode, proxyView, renderGroups, setHeadState, speedRunning])
 
   const repeatedNameGroups = useMemo(() => {
     const repeated = new Set<string>()
@@ -270,9 +292,12 @@ export const useRenderList = (
     const groupItems = renderGroups.map((group) => {
       const isFlat = group === proxyView.global
       const headState = headStates[group.name] || DEFAULT_STATE
+      const sortsBySpeed = headState.sortType === 3
       const cached = cache.get(group.name)
+      const speedFresh = !sortsBySpeed || cached?.speedVersion === speedVersion
       if (
         cached &&
+        speedFresh &&
         cached.group === group &&
         cached.headState === headState &&
         cached.col === col &&
@@ -304,10 +329,12 @@ export const useRenderList = (
             matchWholeWord: headState.filterMatchWholeWord,
             useRegularExpression: headState.filterUseRegularExpression,
           },
+          speedTestManager.getResult,
         )
         // Repeated names still need new member props while item listeners share a key.
         if (
           !refreshRepeated &&
+          speedFresh &&
           cached?.group === group &&
           cached.headState === headState &&
           cached.col === col &&
@@ -320,6 +347,7 @@ export const useRenderList = (
             ...cached,
             latencyTimeout,
             delays: groupDelays.get(group.name),
+            speedVersion,
           })
           return cached.items
         }
@@ -375,6 +403,7 @@ export const useRenderList = (
         delays: groupDelays.get(group.name),
         occurrences: resolved,
         projected,
+        speedVersion,
         items: ret,
       })
       return ret
@@ -414,6 +443,7 @@ export const useRenderList = (
     renderGroups,
     repeatedNameGroups,
     selectedGroup,
+    speedVersion,
   ])
 
   return {

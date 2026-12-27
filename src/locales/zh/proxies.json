@@ -34,10 +34,23 @@
       "sortDefault": "默认排序",
       "sortDelay": "按延迟排序",
       "sortName": "按名称排序",
+      "sortSpeed": "按测速排序",
       "delayCheckUrl": "延迟测试链接",
       "showBasic": "隐藏节点细节",
       "showDetail": "展示节点细节",
       "filter": "过滤节点"
+    },
+    "speedTest": {
+      "group": "测速本组节点",
+      "all": "全部节点测速",
+      "running": "测速中 {{completed}}/{{total}}",
+      "cancel": "取消测速",
+      "testing": "测速中...",
+      "failed": "失败",
+      "noNodes": "没有可测速的节点",
+      "alreadyRunning": "已有测速任务正在进行",
+      "cancelled": "已取消测速",
+      "failedDetail": "测速失败：{{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "延迟测试链接"

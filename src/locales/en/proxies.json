@@ -34,10 +34,23 @@
       "sortDefault": "Sort by default",
       "sortDelay": "Sort by delay",
       "sortName": "Sort by name",
+      "sortSpeed": "Sort by speed",
       "delayCheckUrl": "Delay check URL",
       "showBasic": "Proxy basic",
       "showDetail": "Proxy detail",
       "filter": "Filter"
+    },
+    "speedTest": {
+      "group": "Speed test group",
+      "all": "Speed test all",
+      "running": "Speed testing {{completed}}/{{total}}",
+      "cancel": "Cancel",
+      "testing": "Speed testing...",
+      "failed": "Failed",
+      "noNodes": "No nodes available for speed test",
+      "alreadyRunning": "A speed test is already running",
+      "cancelled": "Speed test cancelled",
+      "failedDetail": "Speed test failed: {{detail}}"
     },
     "placeholders": {
       "delayCheckUrl": "Delay check URL"
